@@ -1,0 +1,49 @@
+<html>
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        console.log("Token: " + localStorage.getItem("api_token"));
+        function update_text(pk){
+            console.log(pk);
+        };
+        $.ajax({
+                type: "GET",
+                url: "http://127.0.0.1:8000/api/v1/tweets/",
+                success: function(data){
+                    console.log(data);
+
+                    for (let i = 0; i < data.length; i++) {
+
+                    let pk = data[i].pk;   // ← ここで固定
+                    let text = data[i].text;
+
+                    let li = $("<li>");
+
+                    let input = $("<input>")
+                        .attr("type", "text")
+                        .val(text);
+
+                    let button = $("<input>")
+                        .attr("type", "button")
+                        .val("update")
+                        .on("click", function() {
+                            update_text(pk);  // ← これで絶対ズレない
+                        });
+
+                    li.append(input).append(button);
+                    $("ul").append(li);
+                            };
+                error: function(err){
+                    console.log("error", err);
+                }
+            }});
+    </script>
+</head>
+<body>
+    <ul>
+        
+
+    </ul>
+</body>
+
+</html>
